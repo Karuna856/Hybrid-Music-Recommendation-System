@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Mood Transition Playlist</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+background:
+linear-gradient(
+135deg,
+#121212 0%,
+#191414 45%,
+#0f0f0f 100%
+);
+color:white;
+min-height:100vh;
+}
+
+.header{
+padding:40px;
+text-align:center;
+background:#000;
+}
+
+.header h1{
+font-size:48px;
+margin-bottom:10px;
+}
+
+.header p{
+color:#b3b3b3;
+}
+
+.home-btn{
+display:inline-block;
+margin-top:20px;
+padding:12px 25px;
+background:#1DB954;
+color:white;
+text-decoration:none;
+border-radius:50px;
+font-weight:600;
+}
+
+.home-btn:hover{
+background:#1ed760;
+}
+
+.container{
+width:90%;
+max-width:1000px;
+margin:auto;
+padding:40px 0;
+}
+
+.card{
+background:rgba(255,255,255,0.05);
+backdrop-filter:blur(15px);
+padding:35px;
+border-radius:25px;
+border:1px solid rgba(255,255,255,0.08);
+}
+
+.card h2{
+color:#1DB954;
+margin-bottom:20px;
+}
+
+select{
+width:100%;
+padding:15px;
+margin-bottom:15px;
+background:#282828;
+color:white;
+border:none;
+border-radius:12px;
+font-size:16px;
+}
+
+button{
+width:100%;
+padding:15px;
+background:#1DB954;
+border:none;
+border-radius:50px;
+color:white;
+font-size:16px;
+font-weight:600;
+cursor:pointer;
+}
+
+button:hover{
+background:#1ed760;
+}
+
+.song-card{
+background:#282828;
+padding:18px;
+margin-top:12px;
+border-radius:15px;
+font-size:18px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="header">
+
+<h1>😊 Mood Transition Playlist</h1>
+
+<p>Create an emotional journey through music</p>
+
+<a href="/" class="home-btn">
+🏠 Home
+</a>
+
+</div>
+
+<div class="container">
+
+<div class="card">
+
+<h2>Generate Playlist</h2>
+
+<form method="POST">
+
+<select name="current_mood">
+<option value="sad">😔 Sad</option>
+<option value="neutral">😐 Neutral</option>
+<option value="happy">😊 Happy</option>
+</select>
+
+<select name="target_mood">
+<option value="happy">😊 Happy</option>
+<option value="neutral">😐 Neutral</option>
+<option value="sad">😔 Sad</option>
+</select>
+
+<button type="submit">
+Generate Playlist
+</button>
+
+</form>
+
+{% if playlist %}
+
+{% for song in playlist %}
+
+<div class="song-card">
+🎧 {{ song }}
+</div>
+
+{% endfor %}
+
+{% endif %}
+
+</div>
+
+</div>
+
+</body>
+</html>

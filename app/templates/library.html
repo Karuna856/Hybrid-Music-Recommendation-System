@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Activity Library</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+background:
+linear-gradient(
+135deg,
+#121212 0%,
+#191414 45%,
+#0f0f0f 100%
+);
+color:white;
+min-height:100vh;
+}
+
+.header{
+
+padding:40px;
+
+text-align:center;
+
+background:#000;
+}
+
+.header h1{
+
+font-size:48px;
+
+margin-bottom:10px;
+}
+
+.header p{
+
+color:#b3b3b3;
+}
+
+.home-btn{
+
+display:inline-block;
+
+margin-top:20px;
+
+padding:12px 25px;
+
+background:#1DB954;
+
+color:white;
+
+text-decoration:none;
+
+border-radius:50px;
+
+font-weight:600;
+}
+
+.home-btn:hover{
+
+background:#1ed760;
+}
+
+.container{
+
+width:90%;
+
+max-width:1000px;
+
+margin:auto;
+
+padding:40px 0;
+}
+
+.library-card{
+
+display:flex;
+
+align-items:center;
+
+background:
+rgba(255,255,255,0.05);
+
+backdrop-filter:blur(15px);
+
+padding:25px;
+
+margin-bottom:18px;
+
+border-radius:22px;
+
+border:
+1px solid rgba(255,255,255,0.08);
+
+transition:0.3s;
+}
+
+.library-card:hover{
+
+transform:translateY(-5px);
+
+border-color:#1DB954;
+
+box-shadow:
+0 10px 30px rgba(29,185,84,0.2);
+}
+
+.icon{
+
+font-size:36px;
+
+margin-right:20px;
+}
+
+.details h3{
+
+font-size:22px;
+
+margin-bottom:5px;
+}
+
+.details p{
+
+color:#b3b3b3;
+}
+
+.empty{
+
+text-align:center;
+
+padding:60px;
+
+color:#888;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="header">
+
+<h1>📚 Activity Library</h1>
+
+<p>Your recommendation and mood history</p>
+
+<a href="/" class="home-btn">
+🏠 Home
+</a>
+
+</div>
+
+<div class="container">
+
+{% if history %}
+
+{% for item in history %}
+
+<div class="library-card">
+
+<div class="icon">
+
+{% if "🎵" in item %}
+🎵
+{% else %}
+😊
+{% endif %}
+
+</div>
+
+<div class="details">
+
+<h3>{{ item }}</h3>
+
+<p>Recorded Activity</p>
+
+</div>
+
+</div>
+
+{% endfor %}
+
+{% else %}
+
+<div class="empty">
+
+<h2>No Activity Yet</h2>
+
+<br>
+
+<p>
+Search songs or generate playlists to see activity here.
+</p>
+
+</div>
+
+{% endif %}
+
+</div>
+
+</body>
+</html>

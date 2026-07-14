@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Song Recommendation</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background:#121212;
+    color:white;
+    min-height:100vh;
+}
+
+.header{
+    text-align:center;
+    padding:30px;
+    background:#000000;
+    border-bottom:1px solid #282828;
+}
+
+.header h1{
+    font-size:38px;
+}
+
+.header p{
+    margin-top:10px;
+    color:#b3b3b3;
+}
+
+.container{
+    width:90%;
+    max-width:900px;
+    margin:auto;
+    padding:40px 20px;
+}
+
+.card{
+    background:#181818;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0px 0px 20px rgba(0,0,0,0.5);
+}
+
+.card:hover{
+    transform:translateY(-2px);
+    transition:0.3s;
+}
+
+h2{
+    color:#1DB954;
+    margin-bottom:20px;
+}
+
+input{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:10px;
+    background:#282828;
+    color:white;
+    margin-bottom:15px;
+    font-size:15px;
+}
+
+button{
+    width:100%;
+    padding:14px;
+    background:#1DB954;
+    color:white;
+    border:none;
+    border-radius:10px;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#1ed760;
+}
+
+.song{
+    background:#282828;
+    margin-top:12px;
+    padding:14px;
+    border-radius:10px;
+}
+
+.play-btn{
+
+display:inline-block;
+
+padding:8px 16px;
+
+background:#1DB954;
+
+color:white;
+
+text-decoration:none;
+
+border-radius:20px;
+
+font-weight:600;
+}
+
+.play-btn:hover{
+
+background:#1ed760;
+}
+
+.home-btn{
+    width:auto;
+    padding:10px 20px;
+    margin-top:15px;
+}
+
+.footer{
+    text-align:center;
+    padding:20px;
+    color:#b3b3b3;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="header">
+
+<h1>🎵 Song Recommendation</h1>
+
+<p>Emotion-Aware Music Recommendation System</p>
+
+<a href="/">
+<button class="home-btn">
+🏠 Home
+</button>
+</a>
+
+</div>
+
+<div class="container">
+
+<div class="card">
+
+<h2>Find Similar Songs</h2>
+
+<form method="POST">
+
+<input
+type="text"
+name="song"
+placeholder="Enter Song Name (e.g. Poison)"
+required>
+
+<button type="submit">
+Get Recommendations
+</button>
+
+</form>
+
+{% for song in recommendations %}
+
+<div class="song">
+
+{% if song == "Song Not Found" %}
+
+<h3>❌ Song Not Found</h3>
+
+{% else %}
+
+<h3>🎵 {{ song.name }}</h3>
+
+<br>
+
+<a
+href="{{ song.spotify_url }}"
+target="_blank"
+class="play-btn"
+>
+▶ Play on Spotify
+</a>
+
+{% endif %}
+
+</div>
+
+{% endfor %}
+
+
+
+</div>
+
+</div>
+
+<div class="footer">
+Powered by NRC • KNN • WPM • Preference Learning
+</div>
+
+</body>
+</html>

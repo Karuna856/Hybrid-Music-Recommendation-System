@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Hybrid Music Recommendation System</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+min-height:100vh;
+background:
+linear-gradient(
+135deg,
+#121212 0%,
+#191414 45%,
+#0f0f0f 100%
+);
+color:white;
+}
+
+.hero{
+padding:80px 40px;
+text-align:center;
+}
+
+.hero h1{
+font-size:60px;
+font-weight:700;
+margin-bottom:15px;
+}
+
+.hero p{
+font-size:18px;
+color:#b3b3b3;
+}
+
+.container{
+width:90%;
+max-width:1200px;
+margin:auto;
+padding-bottom:60px;
+}
+
+.cards{
+display:grid;
+grid-template-columns:
+repeat(auto-fit,minmax(300px,1fr));
+gap:30px;
+}
+
+.card{
+
+background:
+rgba(255,255,255,0.05);
+
+backdrop-filter:blur(15px);
+
+border:
+1px solid rgba(255,255,255,0.08);
+
+border-radius:28px;
+
+padding:35px;
+
+transition:0.35s;
+
+box-shadow:
+0 8px 32px rgba(0,0,0,0.35);
+}
+
+.card:hover{
+
+transform:
+translateY(-8px);
+
+border-color:#1DB954;
+
+box-shadow:
+0 15px 40px rgba(29,185,84,0.25);
+}
+
+.icon{
+font-size:60px;
+margin-bottom:20px;
+}
+
+.card h2{
+font-size:28px;
+margin-bottom:15px;
+}
+
+.card p{
+color:#b3b3b3;
+line-height:1.6;
+margin-bottom:25px;
+}
+
+.btn{
+
+display:inline-block;
+
+background:#1DB954;
+
+padding:14px 28px;
+
+border-radius:50px;
+
+text-decoration:none;
+
+color:white;
+
+font-weight:600;
+
+transition:0.3s;
+}
+
+.btn:hover{
+background:#1ed760;
+}
+
+.footer{
+
+text-align:center;
+
+padding:40px;
+
+color:#888;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="hero">
+
+<h1>🎵 Hybrid Music Recommendation System</h1>
+
+<p>
+NRC Emotion Extraction • KNN • WPM • Preference Learning • Mood Transition
+</p>
+
+</div>
+
+<div class="container">
+
+<div class="cards">
+
+<div class="card">
+
+<div class="icon">🎶</div>
+
+<h2>Song Recommendation</h2>
+
+<p>
+Discover songs similar to your favorite tracks using emotion-aware recommendation techniques.
+</p>
+
+<a href="/recommend" class="btn">
+Open Module
+</a>
+
+</div>
+
+<div class="card">
+
+<div class="icon">😊</div>
+
+<h2>Mood Transition Playlist</h2>
+
+<p>
+Generate playlists that gradually move listeners from one emotional state to another.
+</p>
+
+<a href="/mood" class="btn">
+Open Module
+</a>
+
+</div>
+
+<div class="card">
+
+<div class="icon">📚</div>
+
+<h2>Activity Library</h2>
+
+<p>
+View recommendation history and mood transition activities performed by the system.
+</p>
+
+<a href="/library" class="btn">
+Open Module
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="footer">
+
+Hybrid Music Recommendation System
+
+</div>
+
+</body>
+</html>
