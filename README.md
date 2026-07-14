@@ -19,4 +19,4 @@ A Python and Flask-based music recommendation system that recommends songs based
 - NumPy
 
 ## Note
-Large dataset files are not included in this repository due to GitHub file size limits.
+Large dataset files are not included in this repository because they exceed GitHub's browser upload size limit. The source code and implementation are provided.
